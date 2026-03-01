@@ -19,6 +19,8 @@ class SpJm(ShowBase):
         # (or I guess lines of circles in this case)
         renderDebugAxis = False
 
+        self.viewMode = True
+
         # Creates Skybox / Universe
         self.Universe = spaceJamClasses.Universe(self.loader, "Assets/Universe/Universe.x", self.render, 
                                  "Universe", "Assets/Universe/UniverseBlue.png", (0, 0, 0), 15000)
@@ -76,12 +78,32 @@ class SpJm(ShowBase):
             self.drawCircleX(self.Planet4, nickName, j, fullCycle, 3)
             self.drawCircleY(self.Planet5, nickName, j, fullCycle, 1)
             self.drawCircleZ(self.Planet6, nickName, j, fullCycle, 3)
-        
+
+        self.SetCamera()
+
+        self.Hero.setKeyBindings()
+  
         # Sets the input keys 1, 2, 3, 4 to change the universe skybox
         self.accept("1", self.UniverseBlue)
         self.accept("2", self.UniverseGreen)
         self.accept("3", self.UniversePurple)
         self.accept("4", self.UniverseRed)
+
+        self.accept('v', self.changeView)
+
+    def changeView(self):
+        if(self.viewMode):
+            self.viewMode = False
+            self.camera.setFluidPos(0, 0, 10)
+        else:
+            self.viewMode = True
+            self.camera.setFluidPos(0, 0, 0)
+
+    def SetCamera(self):
+        self.disableMouse()
+        self.camera.reparentTo(self.Hero.modelNode)
+        self.camera.setFluidPos(0, 0, 0)
+        self.camera.setHpr(0, 270, 0)
 
     def drawDebugAxis(self):
         """ Creates Debug Axis Lines/Guide """
