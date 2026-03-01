@@ -143,12 +143,7 @@ class Spaceship(Object):
 
     def applyUpTurn(self, keyDown):
         rate = .5
-        trajectory = self.modelNode.getParent().getRelativeVector(self.modelNode, Vec3.down())
-        trajectory.normalize()
-        trajectory2 = self.modelNode.getParent().getRelativeVector(self.modelNode, Vec3.right())
-        trajectory2.normalize()
-        self.modelNode.setP((self.modelNode.getP()) + (rate * trajectory2[0]))
-        self.modelNode.setH((self.modelNode.getH()) + (rate * trajectory[0]))
+        self.modelNode.setP(self.modelNode.getP() + rate)
         return Task.cont
 
     def downTurn(self, keyDown):
@@ -159,12 +154,7 @@ class Spaceship(Object):
 
     def applyDownTurn(self, keyDown):
         rate = -.5
-        trajectory = self.modelNode.getParent().getRelativeVector(self.modelNode, Vec3.down())
-        trajectory.normalize()
-        trajectory2 = self.modelNode.getParent().getRelativeVector(self.modelNode, Vec3.right())
-        trajectory2.normalize()
-        self.modelNode.setP((self.modelNode.getP()) + (rate * trajectory2[0]))
-        self.modelNode.setH((self.modelNode.getH()) + (rate * trajectory[0]))
+        self.modelNode.setP(self.modelNode.getP() + rate)
         return Task.cont 
     
     def leftRot(self, keyDown):
