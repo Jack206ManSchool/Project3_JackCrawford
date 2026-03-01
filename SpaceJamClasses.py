@@ -119,7 +119,7 @@ class Spaceship(Object):
     def applyLeftTurn(self, keyDown):
         # ??? a degree each frame
         rate = .5
-        self.modelNode.setR(self.modelNode.getR() + rate)
+        self.modelNode.setR(self.modelNode, rate)
         return Task.cont
 
     def rightTurn(self, keyDown):
@@ -131,7 +131,7 @@ class Spaceship(Object):
     def applyRightTurn(self, keyDown):
         # ??? a degree each frame
         rate = -.5
-        self.modelNode.setR(self.modelNode.getR() + rate)
+        self.modelNode.setR(self.modelNode, rate)
         return Task.cont
     
     def upTurn(self, keyDown):
@@ -162,10 +162,7 @@ class Spaceship(Object):
 
     def applyUpTurn(self, keyDown):
         rate = .5
-        part1 = self.returnRight()
-        part2 = self.returnDown()
-        self.modelNode.setP((self.modelNode.getP()) + (rate * part1[0]))
-        self.modelNode.setH((self.modelNode.getH()) + (rate * part2[0]))
+        self.modelNode.setP(self.modelNode, rate)
         return Task.cont
 
     def downTurn(self, keyDown):
@@ -176,10 +173,7 @@ class Spaceship(Object):
 
     def applyDownTurn(self, keyDown):
         rate = -.5
-        part1 = self.returnRight()
-        part2 = self.returnDown()
-        self.modelNode.setP((self.modelNode.getP()) + (rate * part1[0]))
-        self.modelNode.setH((self.modelNode.getH()) + (rate * part2[0]))
+        self.modelNode.setP(self.modelNode, rate)
         return Task.cont 
     
     def leftRot(self, keyDown):
@@ -190,10 +184,7 @@ class Spaceship(Object):
 
     def applyLeftRot(self, keyDown):
         rate = .5
-        part1 = self.returnRight()
-        part2 = self.returnUp()
-        self.modelNode.setH((self.modelNode.getH()) + (rate * part1[0]))
-        self.modelNode.setP((self.modelNode.getP()) + (rate * part2[0]))
+        self.modelNode.setH(self.modelNode, rate)
         return Task.cont
 
     def rightRot(self, keyDown):
@@ -204,8 +195,5 @@ class Spaceship(Object):
 
     def applyRightRot(self, keyDown):
         rate = -.5
-        part1 = self.returnRight()
-        part2 = self.returnUp()
-        self.modelNode.setH((self.modelNode.getH()) + (rate * part1[0]))
-        self.modelNode.setP((self.modelNode.getP()) + (rate * part2[0]))
+        self.modelNode.setH(self.modelNode, rate)
         return Task.cont
