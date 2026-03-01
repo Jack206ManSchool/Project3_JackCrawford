@@ -104,8 +104,7 @@ class Spaceship(Object):
     def ApplyThrust(self, task):
         rate = 5
 
-        trajectory = self.modelNode.getParent().getRelativeVector(self.modelNode, Vec3.down())
-        trajectory.normalize()
+        trajectory = self.returnDown()
 
         self.modelNode.setFluidPos((self.modelNode.getPos() + trajectory * rate))
 
@@ -141,14 +140,32 @@ class Spaceship(Object):
         else:
             self.taskManager.remove('up-turn')
 
+    def returnUp(self):
+        ut = self.modelNode.getParent().getRelativeVector(self.modelNode, Vec3.up())
+        ut.normalize()
+        return ut
+
+    def returnDown(self):
+        dt = self.modelNode.getParent().getRelativeVector(self.modelNode, Vec3.down())
+        dt.normalize()
+        return dt
+
+    def returnLeft(self):
+        lt = self.modelNode.getParent().getRelativeVector(self.modelNode, Vec3.left())
+        lt.normalize()
+        return lt
+
+    def returnRight(self):
+        rt = self.modelNode.getParent().getRelativeVector(self.modelNode, Vec3.right())
+        rt.normalize()
+        return rt
+
     def applyUpTurn(self, keyDown):
         rate = .5
-        trajectory = self.modelNode.getParent().getRelativeVector(self.modelNode, Vec3.down())
-        trajectory.normalize()
-        trajectory2 = self.modelNode.getParent().getRelativeVector(self.modelNode, Vec3.right())
-        trajectory2.normalize()
-        self.modelNode.setP((self.modelNode.getP()) + (rate * trajectory2[0]))
-        self.modelNode.setH((self.modelNode.getH()) + (rate * trajectory[0]))
+        part1 = self.returnRight()
+        part2 = self.returnDown()
+        self.modelNode.setP((self.modelNode.getP()) + (rate * part1[0]))
+        self.modelNode.setH((self.modelNode.getH()) + (rate * part2[0]))
         return Task.cont
 
     def downTurn(self, keyDown):
@@ -159,12 +176,10 @@ class Spaceship(Object):
 
     def applyDownTurn(self, keyDown):
         rate = -.5
-        trajectory = self.modelNode.getParent().getRelativeVector(self.modelNode, Vec3.down())
-        trajectory.normalize()
-        trajectory2 = self.modelNode.getParent().getRelativeVector(self.modelNode, Vec3.right())
-        trajectory2.normalize()
-        self.modelNode.setP((self.modelNode.getP()) + (rate * trajectory2[0]))
-        self.modelNode.setH((self.modelNode.getH()) + (rate * trajectory[0]))
+        part1 = self.returnRight()
+        part2 = self.returnDown()
+        self.modelNode.setP((self.modelNode.getP()) + (rate * part1[0]))
+        self.modelNode.setH((self.modelNode.getH()) + (rate * part2[0]))
         return Task.cont 
     
     def leftRot(self, keyDown):
@@ -175,7 +190,10 @@ class Spaceship(Object):
 
     def applyLeftRot(self, keyDown):
         rate = .5
-        self.modelNode.setH(self.modelNode.getH() + rate)
+        part1 = self.returnRight()
+        part2 = self.returnUp()
+        self.modelNode.setH((self.modelNode.getH()) + (rate * part1[0]))
+        self.modelNode.setP((self.modelNode.getP()) + (rate * part2[0]))
         return Task.cont
 
     def rightRot(self, keyDown):
@@ -186,5 +204,8 @@ class Spaceship(Object):
 
     def applyRightRot(self, keyDown):
         rate = -.5
-        self.modelNode.setH(self.modelNode.getH() + rate)
+        part1 = self.returnRight()
+        part2 = self.returnUp()
+        self.modelNode.setH((self.modelNode.getH()) + (rate * part1[0]))
+        self.modelNode.setP((self.modelNode.getP()) + (rate * part2[0]))
         return Task.cont
