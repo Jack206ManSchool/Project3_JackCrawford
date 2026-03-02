@@ -10,6 +10,8 @@ import SpaceJamClasses as spaceJamClasses
 # Purple = 3
 # Red = 4
 
+# Push "V" to toggle between first and third person
+
 class SpJm(ShowBase):
 
     def __init__(self):
@@ -19,6 +21,7 @@ class SpJm(ShowBase):
         # (or I guess lines of circles in this case)
         renderDebugAxis = False
 
+        # Toggles being in first or third person
         self.viewMode = True
 
         # Creates Skybox / Universe
@@ -79,8 +82,10 @@ class SpJm(ShowBase):
             self.drawCircleY(self.Planet5, nickName, j, fullCycle, 1)
             self.drawCircleZ(self.Planet6, nickName, j, fullCycle, 3)
 
+        # Sets up camera
         self.SetCamera()
 
+        # Runs function to set player input keys
         self.Hero.setKeyBindings()
   
         # Sets the input keys 1, 2, 3, 4 to change the universe skybox
@@ -89,9 +94,11 @@ class SpJm(ShowBase):
         self.accept("3", self.UniversePurple)
         self.accept("4", self.UniverseRed)
 
+        # Sets input for changing viewmode
         self.accept('v', self.changeView)
 
     def changeView(self):
+        """ Sets camera to be first person or third person """
         if(self.viewMode):
             self.viewMode = False
             self.camera.setFluidPos(0, 0, 10)
@@ -100,6 +107,7 @@ class SpJm(ShowBase):
             self.camera.setFluidPos(0, 0, 0)
 
     def SetCamera(self):
+        """ Prepares Camera for use on the Player """
         self.disableMouse()
         self.camera.reparentTo(self.Hero.modelNode)
         self.camera.setFluidPos(0, 0, 0)
